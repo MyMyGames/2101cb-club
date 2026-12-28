@@ -7,10 +7,10 @@
   <title>2101: Cyber Blood. Origins · Михаил Шпицберген</title>
   <meta name="description" content="Однажды они окажутся в одном отряде. А пока у каждого своя история. Читайте «Меня тут нет», «Leo_8» и «Алукард» Михаила Шпицбергена. Скоро выйдут «Контракт» и «Апгрейд».">
   <link rel="icon" href="mark.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="main.css?v=origins-6">
-  <script src="openings.js" defer></script>
-  <script src="app.js?v=origins-5" defer></script>
-  <script src="stats.js?v=1" defer></script>
+  <link rel="stylesheet" href="main.css?v=origins-7">
+  <script src="openings.js?v=5" defer></script>
+  <script src="app.js?v=origins-7" defer></script>
+  <script src="stats.js?v=2" defer></script>
 </head>
 <body>
   <svg aria-hidden="true" class="symbols" xmlns="http://www.w3.org/2000/svg">
@@ -114,6 +114,7 @@
             <h3>Контракт</h3>
             <p class="subtitle">Продолжение «Меня тут нет»</p>
             <p>Мия может оказаться на пляже в одно мгновение. Но тогда она пропустит всю дорогу к морю.</p>
+            <div class="links"><button type="button" data-open="contract" aria-label="Читать начало «Контракта»" aria-haspopup="dialog">Читать начало</button></div>
           </div>
         </article>
         <article id="upgrade">
@@ -123,6 +124,7 @@
             <p class="subtitle">История андроида Уинстона</p>
             <p>Уинстон сам выбрал день для своего апгрейда. Проверил, чтобы у хозяина не было поездок, и перенёс обслуживание домашней техники на следующий день.</p>
             <p>В списке того, что предстояло перенести в новую модель, было и его имя.</p>
+            <div class="links"><button type="button" data-open="upgrade" aria-label="Читать начало «Апгрейда»" aria-haspopup="dialog">Читать начало</button></div>
           </div>
         </article>
       </div>
@@ -164,7 +166,13 @@
     </div>
     <div class="pages" tabindex="0">
       <div class="copy"></div>
-      <a class="primary" id="complete" href="https://author.today/reader/708924">Читать на Author.Today</a>
+      <div class="ending">
+        <a class="primary" id="complete" href="https://author.today/reader/708924">Читать на Author.Today</a>
+        <div id="forthcoming-note" hidden>
+          <p>Повесть готовится к публикации.</p>
+          <button type="button" id="back-to-books" class="primary">Вернуться к книгам</button>
+        </div>
+      </div>
     </div>
   </dialog>
 </body>

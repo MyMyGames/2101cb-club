@@ -97,5 +97,5 @@
       send('sample_end',opened);
     }
   }, {root:reader.querySelector('.pages'),threshold:.5});
-  end.observe(complete);
+  end.observe(reader.querySelector('.ending'));
 })();

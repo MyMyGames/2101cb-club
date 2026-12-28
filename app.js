@@ -14,7 +14,9 @@
       id: 707787,
       title: 'Алукард',
       pitch: 'Даниэль приходит в себя в больнице. В его теле теперь двое.'
-    }
+    },
+    contract: { title: 'Контракт' },
+    upgrade: { title: 'Апгрейд' }
   };
   const get = (selector) => document.querySelector(selector);
   const cast = [...document.querySelectorAll('[data-character]')];
@@ -42,7 +44,7 @@
   }
   function route() {
     const key = location.hash.slice(1);
-    if (Object.hasOwn(books, key)) {
+    if (cast.some(button => button.dataset.character === key)) {
       select(key);
       window.scrollTo({top:0, behavior:'instant'});
     } else if (!key || key === 'home') {
@@ -82,7 +84,11 @@
   function openBook(key) {
     const book = books[key];
     get('#book-title').textContent = book.title;
-    get('#complete').href = 'https://author.today/reader/' + book.id;
+    const complete = get('#complete');
+    complete.hidden = !book.id;
+    get('#forthcoming-note').hidden = Boolean(book.id);
+    if (book.id) complete.href = 'https://author.today/reader/' + book.id;
+    else complete.removeAttribute('href');
     text.replaceChildren();
     for (const paragraph of window.OPENINGS[key]) {
       const p = document.createElement('p');
@@ -104,6 +110,7 @@
     button.addEventListener('click', () => openBook(button.dataset.open));
   });
   get('#close').addEventListener('click', () => reader.close());
+  get('#back-to-books').addEventListener('click', () => reader.close());
   reader.addEventListener('click', e => {
     if (e.target !== reader) return;
     const r = reader.getBoundingClientRect();
