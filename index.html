@@ -5,11 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#070f1a">
   <title>2101: Cyber Blood. Origins · Михаил Шпицберген</title>
-  <meta name="description" content="Однажды они окажутся в одном отряде. А пока у каждого своя история. «Меня тут нет», «Leo_8» и «Алукард» Михаила Шпицбергена.">
+  <meta name="description" content="Однажды они окажутся в одном отряде. А пока у каждого своя история. Читайте «Меня тут нет», «Leo_8» и «Алукард» Михаила Шпицбергена. Скоро выйдут «Контракт» и «Апгрейд».">
   <link rel="icon" href="mark.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="main.css">
+  <link rel="stylesheet" href="main.css?v=origins-5">
   <script src="openings.js" defer></script>
-  <script src="app.js" defer></script>
+  <script src="app.js?v=origins-5" defer></script>
 </head>
 <body>
   <svg aria-hidden="true" class="symbols" xmlns="http://www.w3.org/2000/svg">
@@ -29,6 +29,7 @@
       </a>
       <nav aria-label="Разделы">
         <a href="#books">Книги</a>
+        <a href="#soon">Скоро</a>
         <a href="#about">О цикле</a>
         <a href="https://author.today/u/graysun/works" class="at"><svg class="icon" aria-hidden="true"><use href="#person"/></svg>Author.Today</a>
       </nav>
@@ -66,7 +67,7 @@
             <span class="origins">Origins</span>
           </h1>
           <div class="choice" aria-live="polite" aria-atomic="true">
-            <p id="pitch">Мия может оказаться на пляже в одно мгновение. Но тогда она пропустит всю дорогу к морю.</p>
+            <p id="pitch">Мия живёт в мире, где технологии способны на невероятные вещи, а ей хочется самых обыкновенных.</p>
             <button type="button" class="primary" id="read" data-open="mia" aria-haspopup="dialog">
               <svg class="icon" aria-hidden="true"><use href="#book"/></svg><span>Читать «Меня тут нет»</span>
             </button>
@@ -100,6 +101,27 @@
           <h3>Алукард</h3>
           <p>История происхождения вампира без единой капли мистики.<br>Врачи уже не ждали, что Даниэль придёт в себя.<br>Очнулся он не один.</p>
           <div class="links"><button type="button" data-open="daniel" aria-haspopup="dialog">Читать начало</button><a href="https://author.today/work/707787">На Author.Today</a></div>
+        </article>
+      </div>
+    </section>
+    <section class="forthcoming shell" id="soon" aria-labelledby="soon-title">
+      <h2 id="soon-title">Скоро</h2>
+      <div class="previews">
+        <article id="contract">
+          <a class="jacket" href="assets/contract.jpg" aria-label="Рассмотреть обложку «Контракта»"><img src="assets/contract.jpg" width="600" height="900" loading="lazy" alt="Мия рассматривает голограммы хвоста русалки и крыльев"></a>
+          <div>
+            <h3>Контракт</h3>
+            <p class="subtitle">Продолжение «Меня тут нет»</p>
+            <p>Мия может оказаться на пляже в одно мгновение. Но тогда она пропустит всю дорогу к морю.</p>
+          </div>
+        </article>
+        <article id="upgrade">
+          <a class="jacket" href="assets/upgrade.jpg" aria-label="Рассмотреть обложку «Апгрейда»"><img src="assets/upgrade.jpg" width="600" height="900" loading="lazy" alt="Уинстон за шитьём и на примерке костюма перед зеркалом"></a>
+          <div>
+            <h3>Апгрейд</h3>
+            <p class="subtitle">История андроида Уинстона</p>
+            <p>Уинстон умеет водить машину и охранять хозяина. А вот нравится ли ему зелёный цвет, он пока не знает.</p>
+          </div>
         </article>
       </div>
     </section>
