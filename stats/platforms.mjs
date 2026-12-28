@@ -3,7 +3,7 @@ import {fields,readingFields,platformModel,elapsed,partial} from './platform-mod
 const root=document.getElementById('external')
 const books={
   mia:['Меня тут нет','acquaintance'],leo:['Leo_8','leo-eight'],daniel:['Алукард','alucard'],
-  upgrade:['Апгрейд','upgrade'],contract:['Контракт','contract'],novel:['Предохранитель']
+  upgrade:['Апгрейд','upgrade'],contract:['Контракт','contract'],novel:['Предохранитель','predokhranitel']
 }
 const names={at:'Author.Today',litres:'Литрес'}
 const stages={moderation:'На модерации',published:'Опубликовано',draft:'Черновик',revision:'На доработке',rejected:'Отклонено'}

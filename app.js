@@ -1,5 +1,6 @@
 (() => {
   const books = {
+    novel: { id: 710072, title: 'Предохранитель', chapter: 'Глава 1. Перевод' },
     mia: {
       id: 708924,
       title: 'Меня тут нет',
@@ -92,6 +93,11 @@
     if (book.id) complete.href = 'https://author.today/reader/' + book.id;
     else complete.removeAttribute('href');
     text.replaceChildren();
+    if (book.chapter) {
+      const chapter = document.createElement('h3');
+      chapter.textContent = book.chapter;
+      text.append(chapter);
+    }
     for (const paragraph of window.OPENINGS[key]) {
       const p = document.createElement('p');
       paragraph.split('**').forEach((fragment, index) => {

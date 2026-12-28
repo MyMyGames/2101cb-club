@@ -4,20 +4,20 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#070f1a">
-  <title>2101: Cyber Blood. Origins · Михаил Шпицберген</title>
-  <meta name="description" content="Чтобы написать один роман, я сначала написал пять книг о его героях ) Познакомьтесь с героями «Предохранителя» в цикле 2101: Cyber Blood. Origins Михаила Шпицбергена.">
+  <title>2101: Cyber Blood · Предохранитель и книги Origins · Михаил Шпицберген</title>
+  <meta name="description" content="«Предохранитель» Михаила Шпицбергена. Читайте роман бесплатно и знакомьтесь с героями в пяти книгах цикла 2101: Cyber Blood. Origins.">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="2101: Cyber Blood. Origins · Михаил Шпицберген">
+  <meta property="og:title" content="Предохранитель · 2101: Cyber Blood · Михаил Шпицберген">
   <meta property="og:description" content="Чтобы написать один роман, я сначала написал пять книг о его героях )">
-  <meta property="og:image" content="https://2101cb.club/assets/origins.jpg">
-  <meta property="og:image:width" content="1672">
-  <meta property="og:image:height" content="941">
-  <meta property="og:image:alt" content="Мия с плюшевым зайцем, Лео и Даниэль на фоне города у моря">
+  <meta property="og:image" content="https://2101cb.club/assets/predokhranitel.jpg">
+  <meta property="og:image:width" content="1024">
+  <meta property="og:image:height" content="1536">
+  <meta property="og:image:alt" content="Обложка романа «Предохранитель». Мия с Тером, Лео, Даниэль, Джарвис, Мартин и Майор">
   <link rel="icon" href="mark.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="main.css?v=origins-9">
-  <script src="openings.js?v=5" defer></script>
-  <script src="app.js?v=origins-8" defer></script>
-  <script src="stats.js?v=3" defer></script>
+  <link rel="stylesheet" href="main.css?v=novel-1">
+  <script src="openings.js?v=6" defer></script>
+  <script src="app.js?v=novel-1" defer></script>
+  <script src="stats.js?v=4" defer></script>
 </head>
 <body>
   <svg aria-hidden="true" class="symbols" xmlns="http://www.w3.org/2000/svg">
@@ -28,7 +28,7 @@
       <circle cx="12" cy="7" r="4"/><path d="M4 21c0-4 3-7 8-7s8 3 8 7"/>
     </symbol>
   </svg>
-  <a class="skip" href="#books">Перейти к книгам</a>
+  <a class="skip" href="#novel">Перейти к роману</a>
   <header>
     <div class="shell top">
       <a class="wordmark" href="#home" aria-label="2101. К началу страницы">
@@ -36,6 +36,7 @@
         <span>Михаил Шпицберген</span>
       </a>
       <nav aria-label="Разделы">
+        <a href="#novel">Роман</a>
         <a href="#world">Мир</a>
         <a href="#books">Книги</a>
         <a href="#soon">Скоро</a>
@@ -45,9 +46,9 @@
     </div>
   </header>
   <main>
-    <section class="stage" id="home" data-hero="home" aria-label="Герои цикла">
+    <section class="stage" id="home" data-hero="home" aria-label="Герои 2101: Cyber Blood">
       <div class="ensemble" aria-hidden="true">
-        <img src="assets/origins.jpg" width="1672" height="941" fetchpriority="high" alt="">
+        <img src="assets/predokhranitel.jpg" width="1024" height="1536" fetchpriority="high" alt="">
       </div>
       <div class="visual" aria-hidden="true">
         <div class="frame" data-image="mia"><img src="assets/acquaintance.jpg" data-hd="assets/mia.png" alt=""></div>
@@ -56,7 +57,7 @@
       </div>
       <div class="shell scene">
         <div class="introduction">
-          <h1 aria-label="2101: Cyber Blood. Origins">
+          <h1 aria-label="2101: Cyber Blood">
             <svg viewBox="0 0 447 184" class="digits" aria-hidden="true">
               <defs>
                 <linearGradient id="frost" x1=".45" y1="0" x2=".57" y2="1" gradientUnits="objectBoundingBox">
@@ -76,13 +77,16 @@
                 <path d="M389 3H406Q411 3 411 8V23Q411 28 406 28H389Q384 28 384 23V8Q384 3 389 3ZM430 3H446Q456 3 456 13V18Q456 28 446 28H430Z"/>
               </g>
             </svg>
-            <span class="origins">Origins</span>
+            <span class="origins title-band">Предохранитель</span>
+            <span class="origins cycle-band">Origins</span>
           </h1>
           <div class="choice" aria-live="polite" aria-atomic="true">
             <div id="overview">
               <p>Чтобы написать один роман, я сначала написал пять книг о его героях&nbsp;)</p>
-              <p class="novel">Сейчас пишу «Предохранитель».</p>
-              <a class="primary" href="#books"><svg class="icon" aria-hidden="true"><use href="#book"/></svg>Выбрать книгу</a>
+              <div class="home-actions">
+                <a class="primary" href="#novel"><svg class="icon" aria-hidden="true"><use href="#book"/></svg>Читать роман</a>
+                <a class="more-books" href="#books">Книги Origins</a>
+              </div>
             </div>
             <p id="pitch" hidden></p>
             <button type="button" class="primary" id="read" data-open="mia" aria-haspopup="dialog" hidden>
@@ -91,10 +95,30 @@
           </div>
         </div>
         <div class="cast" role="group" aria-label="Цикл и герои">
-          <button type="button" data-character="home" aria-pressed="true">Все</button>
+          <button type="button" data-character="home" aria-pressed="true">Команда</button>
           <button type="button" data-character="mia" aria-pressed="false">Мия</button>
           <button type="button" data-character="leo" aria-pressed="false">Лео</button>
           <button type="button" data-character="daniel" aria-pressed="false">Даниэль</button>
+        </div>
+      </div>
+    </section>
+    <section id="novel" aria-labelledby="novel-title">
+      <div class="shell novel-feature">
+        <a class="jacket" href="assets/predokhranitel.jpg" data-cover="novel" aria-label="Рассмотреть обложку романа «Предохранитель»">
+          <img src="assets/predokhranitel.jpg" width="1024" height="1536" alt="Мия с Тером на куртке, Лео, Даниэль, Джарвис и Мартин. У выхода из ангара стоит Майор.">
+        </a>
+        <div class="novel-detail">
+          <p class="edition">Роман <span>В процессе</span></p>
+          <h2 id="novel-title">Предохранитель</h2>
+          <blockquote><span>– С каждым</span> из вас я уже говорил о том, чем его можно остановить, <span>– сказал он.</span> <span>– Сегодня</span> скажу, ради чего.</blockquote>
+          <p class="chapter-name">Глава 5. Общий сбор</p>
+          <div class="novel-actions">
+            <button type="button" class="primary" data-open="novel" aria-label="Читать начало романа «Предохранитель»" aria-haspopup="dialog">
+              <svg class="icon" aria-hidden="true"><use href="#book"/></svg>Читать начало
+            </button>
+            <a href="https://author.today/work/710072" data-at-book="novel">На Author.Today <span aria-hidden="true">↗</span></a>
+          </div>
+          <p class="novel-note">Бесплатно. Можно читать без знакомства с&nbsp;Origins.</p>
         </div>
       </div>
     </section>
@@ -120,7 +144,7 @@
       </div>
     </section>
     <section class="library shell" id="books" aria-labelledby="shelf-title">
-      <h2 id="shelf-title">Книги цикла</h2>
+      <h2 id="shelf-title">Книги цикла Origins</h2>
       <p class="intro">Однажды они окажутся в одном отряде. А пока у каждого своя история.</p>
       <div class="shelf">
         <article id="menya-tut-net">
@@ -191,7 +215,7 @@
   <footer>
     <div class="shell bottom">
       <a class="wordmark" href="#home"><img src="mark.svg" alt="" width="34" height="38">2101: Cyber Blood</a>
-      <a href="https://author.today/work/series/64246">Весь цикл на Author.Today</a>
+      <a href="https://author.today/work/series/64246">Цикл Origins на Author.Today</a>
     </div>
   </footer>
   <dialog id="reader" aria-labelledby="book-title">

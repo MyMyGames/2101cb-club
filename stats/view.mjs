@@ -1,4 +1,4 @@
-import {buildModel} from './model.mjs'
+import {buildModel} from './model.mjs?v=3'
 
 const $ = id => document.getElementById(id)
 const format = new Intl.NumberFormat('ru-RU')
@@ -9,7 +9,7 @@ const metrics = {page_view:'Просмотры сайта', sample_open:'Отк�
 const origins = {telegram:'Telegram', youtube:'YouTube', author_today:'Author.Today', vk:'ВКонтакте', litres:'Литрес', search:'Поиск', direct:'Без источника', other:'Другие'}
 const titles = {
   mia:['Меня тут нет','acquaintance'], leo:['Leo_8','leo-eight'], daniel:['Алукард','alucard'],
-  contract:['Контракт','contract'], upgrade:['Апгрейд','upgrade']
+  novel:['Предохранитель','predokhranitel'], contract:['Контракт','contract'], upgrade:['Апгрейд','upgrade']
 }
 const outgoing = {at_reader:'Из читалки',at_book:'Из карточек книг',at_author:'К автору',at_series:'К циклу'}
 
@@ -85,18 +85,20 @@ function books() {
   for (const b of model.books) {
     const [title,jpg] = titles[b.id]
     const soon = ['upgrade','contract'].includes(b.id)
+    const novel = b.id === 'novel'
     const line = el('div',undefined,'book')
     const name = el('div',undefined,'book-name')
     const cover = el('img')
     cover.src = '../assets/'+jpg+'.jpg'
     cover.alt = ''
     const meta = el('div',title)
-    meta.append(el('small',soon?'Анонс':'На Author.Today'))
+    meta.append(el('small',novel?'Роман':soon?'Анонс':'На Author.Today'))
     name.append(cover,meta)
     line.append(name)
     const cells = soon ?
       [['soon_view','Показы анонса'],['sample_open','Открыли отрывок'],['sample_end','До конца'],['cover_open','Открыли обложку']] :
-      [['hero_select','Выбор героя'],['sample_open','Открыли отрывок'],['sample_end','До конца'],['at_book','На АТ из карточки'],['at_reader','На АТ из читалки']]
+      [novel ? ['cover_open','Открыли обложку'] : ['hero_select','Выбор героя'],
+        ['sample_open','Открыли отрывок'],['sample_end','До конца'],['at_book','На АТ из карточки'],['at_reader','На АТ из читалки']]
     for (const [id,label] of cells) {
       const item = el('div',undefined,'stat'+(b[id]?'':' zero'))
       item.append(el('b',num(b[id])),el('span',label))

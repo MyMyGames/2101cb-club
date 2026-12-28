@@ -1,4 +1,4 @@
-const books = ['mia', 'leo', 'daniel', 'contract', 'upgrade']
+const books = ['mia', 'leo', 'daniel', 'novel', 'contract', 'upgrade']
 const sources = ['telegram', 'youtube', 'author_today', 'vk', 'litres', 'search', 'other', 'direct']
 const launch = '2026-12-28'
 const dayMs = 86400000

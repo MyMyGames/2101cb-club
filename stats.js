@@ -74,9 +74,11 @@
       send('sample_open', opened);
       return;
     }
+    if (target.dataset.cover) return send('cover_open',target.dataset.cover);
     if (target.matches('.previews .jacket')) return send('cover_open',target.closest('article').id);
     if (target.hostname !== 'author.today') return;
     if (target === complete) return send('at_reader', opened);
+    if (target.dataset.atBook) return send('at_book',target.dataset.atBook);
     if (target.matches('.links a')) return send('at_book',target.closest('article').querySelector('[data-open]').dataset.open);
     send(target.pathname.startsWith('/work/series/') ? 'at_series' : 'at_author');
   }
