@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#070f1a">
+  <title>2101: Cyber Blood. Origins · Михаил Шпицберген</title>
+  <meta name="description" content="Однажды они окажутся в одном отряде. А пока у каждого своя история. «Меня тут нет», «Leo_8» и «Алукард» Михаила Шпицбергена.">
+  <link rel="icon" href="mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="main.css">
+  <script src="openings.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <svg aria-hidden="true" class="symbols" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="book" viewBox="0 0 24 24">
+      <path d="M12 6c-3-2-6-2-10-1v14c4-1 7-1 10 1 3-2 6-2 10-1V5c-4-1-7-1-10 1v14"/>
+    </symbol>
+    <symbol id="person" viewBox="0 0 24 24">
+      <circle cx="12" cy="7" r="4"/><path d="M4 21c0-4 3-7 8-7s8 3 8 7"/>
+    </symbol>
+  </svg>
+  <a class="skip" href="#books">Перейти к книгам</a>
+  <header>
+    <div class="shell top">
+      <a class="wordmark" href="#home" aria-label="2101. К началу страницы">
+        <img src="mark.svg" width="40" height="45" alt="">
+        <span>Михаил Шпицберген</span>
+      </a>
+      <nav aria-label="Разделы">
+        <a href="#books">Книги</a>
+        <a href="#about">О цикле</a>
+        <a href="https://author.today/u/graysun/works" class="at"><svg class="icon" aria-hidden="true"><use href="#person"/></svg>Author.Today</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <section class="stage" id="home" data-hero="mia" aria-label="Герои цикла">
+      <div class="visual" aria-hidden="true">
+        <div class="frame" data-image="mia"><img src="assets/mia.png" srcset="assets/acquaintance.jpg 600w, assets/mia.png 1024w" sizes="(max-width: 500px) 460px, 100vw" fetchpriority="high" alt=""></div>
+        <div class="frame" data-image="leo"><img src="assets/leo-eight.jpg" data-hd="assets/leo.png" alt=""></div>
+        <div class="frame" data-image="daniel"><img src="assets/alucard.jpg" data-hd="assets/daniel.png" alt=""></div>
+      </div>
+      <div class="shell scene">
+        <div class="introduction">
+          <h1 aria-label="2101: Cyber Blood. Origins">
+            <svg viewBox="0 0 447 184" class="digits" aria-hidden="true">
+              <defs>
+                <linearGradient id="frost" x1=".45" y1="0" x2=".57" y2="1" gradientUnits="objectBoundingBox">
+                  <stop stop-color="#ffffff"/><stop offset=".53" stop-color="#e1f4ff"/><stop offset="1" stop-color="#97bbd2"/>
+                </linearGradient>
+                <path id="one" d="M0 2H67V129H39V27H0Z"/>
+              </defs>
+              <g fill="url(#frost)" fill-rule="evenodd">
+                <path d="M1 2H100Q126 2 126 28V50Q126 70 103 76L35 94Q29 96 29 101V104H126V129H1V97Q1 77 25 70L92 52Q98 51 98 45V33Q98 27 91 27H1Z"/>
+                <use href="#one" x="143"/>
+                <path d="M263 1H334Q361 1 361 28V103Q361 130 334 130H263Q236 130 236 103V28Q236 1 263 1ZM274 26Q264 26 264 36V95Q264 105 274 105H323Q333 105 333 95V36Q333 26 323 26Z"/>
+                <use href="#one" x="379"/>
+              </g>
+              <g transform="translate(2 151) scale(.965 1)" stroke="#e2f5ff" stroke-width="5.8" fill="none">
+                <path d="M28 3H7Q3 3 3 7V24Q3 28 7 28H28M45 0L59 16L73 0M59 16V31M92 15.5H111Q116 15.5 116 11V8Q116 3 111 3H91V28H112Q117 28 117 23V20Q117 15.5 111 15.5M164 3H139V28H164M139 15.5H161M185 31V3H205Q210 3 210 8V12Q210 17 205 17H185M198 17L211 30"/>
+                <path d="M252 15.5H271Q276 15.5 276 11V8Q276 3 271 3H251V28H272Q277 28 277 23V20Q277 15.5 271 15.5M298 0V28H321M345 3H362Q367 3 367 8V23Q367 28 362 28H345Q340 28 340 23V8Q340 3 345 3Z" transform="translate(-1)"/>
+                <path d="M389 3H406Q411 3 411 8V23Q411 28 406 28H389Q384 28 384 23V8Q384 3 389 3ZM430 3H446Q456 3 456 13V18Q456 28 446 28H430Z"/>
+              </g>
+            </svg>
+            <span class="origins">Origins</span>
+          </h1>
+          <div class="choice" aria-live="polite" aria-atomic="true">
+            <p id="pitch">Мия может оказаться на пляже в одно мгновение. Но тогда она пропустит всю дорогу к морю.</p>
+            <button type="button" class="primary" id="read" data-open="mia" aria-haspopup="dialog">
+              <svg class="icon" aria-hidden="true"><use href="#book"/></svg><span>Читать «Меня тут нет»</span>
+            </button>
+          </div>
+        </div>
+        <div class="cast" role="group" aria-label="Выбрать героя">
+          <button type="button" data-character="mia" aria-pressed="true">Мия</button>
+          <button type="button" data-character="leo" aria-pressed="false">Лео</button>
+          <button type="button" data-character="daniel" aria-pressed="false">Даниэль</button>
+        </div>
+      </div>
+    </section>
+    <section class="library shell" id="books" aria-labelledby="shelf-title">
+      <h2 id="shelf-title">Книги цикла</h2>
+      <p class="intro">Однажды они окажутся в одном отряде. А пока у каждого своя история.</p>
+      <div class="shelf">
+        <article id="menya-tut-net">
+          <button class="jacket" type="button" data-open="mia" aria-label="Прочитать начало рассказа «Меня тут нет»" aria-haspopup="dialog"><img src="assets/acquaintance.jpg" width="600" height="900" alt="Мия с плюшевым зайцем"></button>
+          <h3>Меня тут нет</h3>
+          <p>Мия живёт в мире, где технологии способны на невероятные вещи, а ей хочется самых обыкновенных.</p>
+          <div class="links"><button type="button" data-open="mia" aria-haspopup="dialog">Читать начало</button><a href="https://author.today/work/708924">На Author.Today</a></div>
+        </article>
+        <article id="leo-8">
+          <button class="jacket" type="button" data-open="leo" aria-label="Прочитать начало «Leo_8»" aria-haspopup="dialog"><img src="assets/leo-eight.jpg" width="600" height="900" alt="Лео и модель его будущего тела"></button>
+          <h3>Leo_8</h3>
+          <p>Лео семнадцать. Характеристики своего будущего тела он знает почти наизусть. Условия договора прочитал по диагонали.</p>
+          <div class="links"><button type="button" data-open="leo" aria-haspopup="dialog">Читать начало</button><a href="https://author.today/work/693084">На Author.Today</a></div>
+        </article>
+        <article id="alucard">
+          <button class="jacket" type="button" data-open="daniel" aria-label="Прочитать начало «Алукарда»" aria-haspopup="dialog"><img src="assets/alucard.jpg" width="600" height="900" alt="Даниэль рассматривает белое крыло"></button>
+          <h3>Алукард</h3>
+          <p>История происхождения вампира без единой капли мистики.<br>Врачи уже не ждали, что Даниэль придёт в себя.<br>Очнулся он не один.</p>
+          <div class="links"><button type="button" data-open="daniel" aria-haspopup="dialog">Читать начало</button><a href="https://author.today/work/707787">На Author.Today</a></div>
+        </article>
+      </div>
+    </section>
+    <section id="about" aria-labelledby="about-title">
+      <div class="shell story">
+        <div>
+          <h2 id="about-title">Как всё началось</h2>
+          <blockquote>Всё началось с Gunpla и Girlpla. В каком мире настоящая девочка могла бы стать технокентавром или технорусалкой? А может, даже летать как ангел… Так появились Мия и Тер. А потом собралась вся команда.</blockquote>
+          <a href="https://author.today/u/graysun" class="by">Михаил Шпицберген</a>
+        </div>
+        <svg viewBox="0 0 360 270" class="crane" aria-hidden="true" stroke="currentColor" stroke-linejoin="round">
+          <g fill="#112533">
+            <path d="M165 175L223 44L202 167L175 191Z"/>
+            <path d="M52 114L80 67L111 84L155 158L343 84L230 188L161 215L96 98Z"/>
+            <path d="M128 159L24 31L159 95L189 146L162 202Z"/>
+            <path d="M161 215L131 148L189 146L339 40L251 141Z"/>
+          </g>
+          <path fill="none" d="M52 114L92 87L111 84M80 67L96 98M24 31L131 148L159 95L161 215L189 146L251 141M131 148L24 31M339 40L161 215M230 188L251 141M206 118L223 44L187 141"/>
+          <g stroke-dasharray="3 7" stroke-width=".7" fill="none"><ellipse cx="172" cy="231" rx="113" ry="12"/><ellipse cx="172" cy="231" rx="151" ry="21"/></g>
+          <path stroke-width=".75" d="M118 232H227M172 222V240"/>
+        </svg>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="shell bottom">
+      <a class="wordmark" href="#home"><img src="mark.svg" alt="" width="34" height="38">2101: Cyber Blood</a>
+      <a href="https://author.today/work/series/64246">Весь цикл на Author.Today</a>
+    </div>
+  </footer>
+  <dialog id="reader" aria-labelledby="book-title">
+    <div class="toolbar">
+      <h2 id="book-title"></h2>
+      <div class="type-size">
+        <button type="button" aria-label="Уменьшить шрифт" id="less">А−</button><button type="button" aria-label="Увеличить шрифт" id="more">А+</button>
+      </div>
+      <button type="button" aria-label="Закрыть" id="close" autofocus><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+    </div>
+    <div class="pages" tabindex="0">
+      <div class="copy"></div>
+      <a class="primary" id="complete" href="https://author.today/reader/708924">Читать на Author.Today</a>
+    </div>
+  </dialog>
+</body>
+</html>
