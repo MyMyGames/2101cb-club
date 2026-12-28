@@ -9,7 +9,8 @@
   <title>Статистика сайта · 2101: Cyber Blood</title>
   <link rel="icon" href="../mark.svg">
   <link rel="stylesheet" href="screen.css">
-  <script src="app.mjs" type="module"></script>
+  <link rel="stylesheet" href="platforms.css">
+  <script src="app.mjs?v=2" type="module"></script>
 </head>
 <body>
   <svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -49,6 +50,14 @@
     </div>
   </main>
   <main class="wrap" id="report" hidden>
+    <nav id="sections" aria-label="Статистика по площадкам">
+      <a href="#site" aria-current="page">Сайт</a>
+      <a href="#at">Author.Today</a>
+      <a href="#litres">Литрес</a>
+    </nav>
+    <p id="problem" class="message" role="alert"></p>
+    <div id="external" hidden></div>
+    <div id="own-site">
     <div class="controls">
       <div><h1 tabindex="-1">Статистика сайта</h1><p id="clock" role="status"></p></div>
       <div id="filters">
@@ -59,7 +68,6 @@
         <select id="source" aria-label="Источник перехода"><option value="all">Все источники</option></select>
       </div>
     </div>
-    <p id="problem" class="message" role="alert"></p>
     <section class="panel overview" aria-label="Активность">
       <div id="metrics" role="group" aria-label="Показатель на графике"></div>
       <div class="chart-title">
@@ -88,6 +96,7 @@
       <div id="books"></div>
     </section>
     <footer>Показаны действия на сайте. Один человек может зайти несколько раз. Прокрутка до конца отрывка не подтверждает прочтение. Сбор начался 28 декабря 2026 года.</footer>
+    </div>
   </main>
 </body>
 </html>

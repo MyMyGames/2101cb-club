@@ -1,10 +1,26 @@
-import { display, clear } from './view.mjs'
+import { display as displaySite, clear as clearSite } from './view.mjs'
+import { showPlatform, resetPlatform } from './platforms.mjs'
 
 const api='https://club-stats-production.up.railway.app/dashboard/'
 const $=id=>document.getElementById(id)
 const code=$('code'), loginStatus=$('login-status'), problem=$('problem')
 let ticket, timer, loading=false, lastUpdate=0
 const interval=120000
+let latest
+function chooseSection() {
+  if(!latest) return
+  const section=['#at','#litres'].includes(location.hash)?location.hash:'#site'
+  for(const a of $('sections').children){
+    if(a.hash===section) a.setAttribute('aria-current','page')
+    else a.removeAttribute('aria-current')
+  }
+  $('own-site').hidden=section!=='#site'
+  $('external').hidden=section==='#site'
+  if(section==='#site') displaySite(latest)
+  else showPlatform(section.slice(1),latest.platforms?.[section.slice(1)])
+}
+function display(data){latest=data;chooseSection()}
+window.addEventListener('hashchange',chooseSection)
 
 async function call(path, bearer) {
   const response=await fetch(api+path,{
@@ -36,7 +52,9 @@ function lock(message='') {
   loading=false
   $('refresh').disabled=false
   screen(false)
-  clear()
+  latest=undefined
+  clearSite()
+  resetPlatform()
   problem.textContent=''
   loginStatus.textContent=message
   if(old) call('logout',old).catch(()=>{})
@@ -84,7 +102,7 @@ $('login').onsubmit=async e=>{
     display(report)
     loginStatus.textContent=''
     lastUpdate=Date.now()
-    $('report').querySelector('h1').focus({preventScroll:true})
+    $('report').querySelector('div:not([hidden]) > .controls h1')?.focus({preventScroll:true})
   }catch(error){
     lock(error.status===401?'Код не подошёл. Проверь его и попробуй снова.':
       error.status===429?'Слишком много попыток. Повтори через минуту.':
