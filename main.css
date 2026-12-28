@@ -36,6 +36,12 @@ nav .at{gap:10px;border:1px solid #d0e6f867;border-radius:6px;padding:8px 17px}
 nav .at:hover{border-color:currentColor;background:#07162399}
 nav .icon{color:var(--accent)}
 .stage{position:relative;isolation:isolate;background:var(--bg);overflow:hidden}
+.ensemble{position:absolute;z-index:-1;inset:0;opacity:0;overflow:hidden;pointer-events:none}
+.ensemble img{position:absolute;top:clamp(50px,calc(54% - 27vw),150px);width:100%;height:auto;mask-image:linear-gradient(transparent,#000 9%,#000 70%,transparent 100%)}
+.ensemble:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#070f1870,transparent 24%,transparent 66%,#070f18aa 87%,var(--bg))}
+.stage[data-hero=home] .ensemble{opacity:1}
+.stage[data-hero=home] .visual{opacity:0}
+.stage.interactive :is(.visual,.ensemble){transition:opacity .4s ease}
 .visual,.frame,.frame:after,.visual:after{position:absolute;inset:0;pointer-events:none}
 .visual{z-index:-1;left:21%;overflow:hidden}
 .frame{opacity:0;overflow:hidden}
@@ -61,6 +67,12 @@ nav .icon{color:var(--accent)}
 .origins:before,.origins:after{content:"";flex:1;height:1px;background:linear-gradient(90deg,#80e7ff30,#80e7ffcb)}
 .origins:after{margin-left:-.59em;transform:scaleX(-1)}
 .choice p{margin:clamp(29px,4.7vh,52px) 0 31px;color:#e0e8f1;font-size:clamp(19px,1.52vw,24px);font-weight:400;line-height:1.52;letter-spacing:-.012em;text-wrap:pretty;min-height:4.56em}
+.choice [hidden]{display:none}
+#overview p{min-height:0;margin-bottom:0;text-wrap:balance}
+#overview .novel{margin:12px 0 29px;font-size:clamp(17px,1.25vw,20px);color:var(--soft)}
+@media (min-width:761px){
+  [data-hero=home] .introduction{width:min(30.6vw,480px)}
+}
 .primary{display:inline-flex;align-items:center;justify-content:center;text-align:center;gap:13px;min-height:55px;padding:13px 26px;background:var(--accent);border-radius:6px;box-shadow:0 4px 30px #5fcefa21;color:#031422;font-size:17px;font-weight:650}
 .primary:hover{color:#030e17;background:#bbf3ff;box-shadow:0 4px 38px #68dbff4a}
 .cast{position:absolute;right:0;bottom:clamp(48px,7vh,78px);display:flex}
@@ -119,6 +131,15 @@ html:has(dialog[open]){overflow:hidden}
   .visual{width:calc(var(--size)*2);left:calc(50% - var(--size)*.72)}
   .visual:after{box-shadow:inset -13vw 0 10vw -4vw var(--bg)}
 }
+@media (min-width:1700px){
+  .ensemble{max-width:1770px;margin:auto;mask-image:linear-gradient(90deg,transparent,#000 8%,#000 90%,transparent)}
+}
+@media (min-width:761px) and (max-width:1050px){
+  :root{--size:clamp(640px,71vw,745px)}
+  .cast button{min-width:clamp(87px,10.5vw,104px)}
+  [data-hero=home] .origins{letter-spacing:.44em}
+  #overview .primary{padding-inline:18px}
+}
 @media (max-width:1050px){
   .shell{width:89%}
   .visual{left:18%}
@@ -143,6 +164,9 @@ html:has(dialog[open]){overflow:hidden}
   nav .at{display:none}
   .scene{display:block;padding:calc(var(--art) - 34px) 0 10px;min-height:0}
   .visual{inset:0 0 auto;height:var(--art)}
+  .ensemble{height:calc(var(--art) + 38px)}
+  .ensemble img{width:min(162vw,808px);left:50%;top:calc(var(--header) - 22px);transform:translateX(-69%);mask-image:linear-gradient(transparent,#000 10%,#000 61%,transparent 98%)}
+  .ensemble:after{background:linear-gradient(180deg,#070f1880,transparent 25%,transparent 60%,var(--bg) 96%)}
   .frame img{width:max(100%,calc(var(--art)*1.23));top:59%;left:48%;transform:translate(-50%,-55%)}
   [data-image=leo] img,[data-image=daniel] img{width:max(100%,calc(var(--art)*1.14));left:50%;top:calc(var(--header) * .9);transform:translate(-50%,-22.5%)}
   [data-image=daniel] img{left:39%;transform:translate(-50%,-21.55%);mask-image:linear-gradient(90deg,#000 82%,transparent 100%)}
@@ -153,6 +177,7 @@ html:has(dialog[open]){overflow:hidden}
   h1{margin-inline:auto;width:min(72%,295px)}
   .origins{font-size:clamp(13px,3.5vw,16px)}
   .choice p{font-size:18px;margin:23px auto;max-width:450px;min-height:4.35em;line-height:1.45;text-wrap:balance}
+  #overview .novel{margin:9px auto 22px;font-size:16px}
   .cast{position:static;margin:20px auto 0;max-width:440px}
   .cast button{min-width:0;flex:1;font-size:16px}
   .primary{font-size:16px;min-height:51px;padding:12px 20px}
@@ -172,6 +197,9 @@ html:has(dialog[open]){overflow:hidden}
   .toolbar h2{font-size:20px}
   .pages{padding:24px 6% 48px}
   .copy{font-size:19px}
+}
+@media (min-width:494px) and (max-width:760px){
+  .ensemble img{mask-image:linear-gradient(transparent,#000 10%,#000 61%,transparent 98%),linear-gradient(90deg,transparent 25%,#000 42%,#000 93%,transparent 100%);mask-composite:intersect}
 }
 @media (max-width:490px){
   .top .wordmark span{max-width:8em;line-height:1.1}

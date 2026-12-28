@@ -30,25 +30,27 @@
   let size = parseInt(getComputedStyle(text).fontSize, 10);
 
   function select(key) {
+    const home = key === 'home';
+    stage.dataset.hero = key;
+    get('#overview').hidden = !home;
+    get('#pitch').hidden = read.hidden = home;
+    cast.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.character === key)));
+    if (home) return;
     const book = books[key];
     const image = get('[data-image="' + key + '"] img');
     if (image.dataset.hd && !image.srcset) {
       image.sizes = '(max-width:500px) 440px, 100vw';
       image.srcset = image.getAttribute('src') + ' 600w, ' + image.dataset.hd + ' 1024w';
     }
-    stage.dataset.hero = key;
     get('#pitch').textContent = book.pitch;
     get('#read span').textContent = 'Читать «' + book.title + '»';
     read.dataset.open = key;
-    cast.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.character === key)));
   }
   function route() {
-    const key = location.hash.slice(1);
+    const key = location.hash.slice(1) || 'home';
     if (cast.some(button => button.dataset.character === key)) {
       select(key);
       window.scrollTo({top:0, behavior:'instant'});
-    } else if (!key || key === 'home') {
-      select('mia');
     }
   }
   cast.forEach((button, index) => {
