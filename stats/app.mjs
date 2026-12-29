@@ -1,4 +1,4 @@
-import { display as displaySite, clear as clearSite } from './view.mjs?v=3'
+import { display as displaySite, clear as clearSite } from './view.mjs?v=4'
 import { showPlatform, resetPlatform } from './platforms.mjs?v=3'
 
 const api='https://club-stats-production.up.railway.app/dashboard/'

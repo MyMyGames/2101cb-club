@@ -66,6 +66,13 @@
   function track(e) {
     const target = e.target.closest('a,button');
     if (!target || (e.type === 'auxclick' && (e.button !== 1 || target.tagName !== 'A'))) return;
+    if (target.dataset.download) {
+      const {download, book} = target.dataset;
+      if (target.tagName === 'A' && ['epub','fb2zip'].includes(download) && ['mia','leo','daniel'].includes(book)) {
+        send('download_' + download, book);
+      }
+      return;
+    }
     if (target.dataset.character === 'home') return;
     if (target.dataset.character) return send('hero_select', target.dataset.character);
     if (target.dataset.open && reader.open) {

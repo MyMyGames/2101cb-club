@@ -92,6 +92,10 @@
     get('#forthcoming-note').hidden = Boolean(book.id);
     if (book.id) complete.href = 'https://author.today/reader/' + book.id;
     else complete.removeAttribute('href');
+    const formats = get('.shelf [data-download][data-book="' + key + '"]')?.closest('.downloads');
+    const downloads = get('#reader-downloads');
+    downloads.replaceChildren();
+    if (formats) downloads.append(formats.cloneNode(true));
     text.replaceChildren();
     if (book.chapter) {
       const chapter = document.createElement('h3');

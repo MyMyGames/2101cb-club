@@ -10,6 +10,7 @@ function counters() {
     page_view: 0, sample_open: 0, sample_end: 0,
     at: 0, at_book: 0, at_reader: 0, at_series: 0, at_author: 0,
     hero_select: 0, cover_open: 0, soon_view: 0,
+    download_epub: 0, download_fb2zip: 0,
   }
 }
 
@@ -58,6 +59,7 @@ export function buildModel(report, { days = 7, source = 'all' } = {}) {
         !Number.isInteger(hour) || hour < 0 || hour > 23 || (day === end && hour > hourNow) ||
         !bySource.has(origin) || (book !== 'none' && !byBook.has(book)) ||
         typeof event !== 'string' || event === 'at' || !Object.hasOwn(totals, event) ||
+        (event.startsWith('download_') && !['mia', 'leo', 'daniel'].includes(book)) ||
         !Number.isSafeInteger(count) || count <= 0) continue
     const period = byTime.get(days === 1 ? hourLabel(hour) : day)
     if (!period) continue

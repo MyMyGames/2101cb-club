@@ -1,11 +1,15 @@
-import {buildModel} from './model.mjs?v=3'
+import {buildModel} from './model.mjs?v=4'
 
 const $ = id => document.getElementById(id)
 const format = new Intl.NumberFormat('ru-RU')
 const num = n => format.format(n)
 const clock = new Intl.DateTimeFormat('ru-RU',{timeZone:'Asia/Bangkok',dateStyle:'short',timeStyle:'short'})
 const shortDate = s => s.slice(8,10)+'.'+s.slice(5,7)
-const metrics = {page_view:'Просмотры сайта', sample_open:'Открытия отрывков', sample_end:'Прокрутки до конца', at:'Переходы на АТ'}
+const formats = {download_epub:'EPUB', download_fb2zip:'FB2.ZIP'}
+const metrics = {
+  page_view:'Просмотры сайта', sample_open:'Открытия отрывков', sample_end:'Прокрутки до конца',
+  at:'Переходы на АТ', download_epub:'Нажали EPUB', download_fb2zip:'Нажали FB2.ZIP'
+}
 const origins = {telegram:'Telegram', youtube:'YouTube', author_today:'Author.Today', vk:'ВКонтакте', litres:'Литрес', search:'Поиск', direct:'Без источника', other:'Другие'}
 const titles = {
   mia:['Меня тут нет','acquaintance'], leo:['Leo_8','leo-eight'], daniel:['Алукард','alucard'],
@@ -63,12 +67,13 @@ function channels() {
   head.children[3].title = 'Открыли отрывок'
   root.replaceChildren(head)
   for (const s of model.sources) {
-    if (!s.page_view && !s.at && !s.sample_open && !s.sample_end && source!==s.id && !s.hero_select && !s.cover_open && !s.soon_view) continue
+    if (!s.page_view && !s.at && !s.sample_open && !s.sample_end && source!==s.id &&
+        !s.hero_select && !s.cover_open && !s.soon_view && !s.download_epub && !s.download_fb2zip) continue
     const row = el('button',undefined,'channel')
     row.dataset.channel = s.id
     row.append(el('span',origins[s.id]),meter(s.page_view,total),el('span',num(s.page_view)),el('span',num(s.sample_open)),el('span',num(s.at)))
     row.setAttribute('aria-pressed',s.id===source)
-    row.setAttribute('aria-label',`${origins[s.id]}. Просмотры ${s.page_view}, открытия отрывков ${s.sample_open}, переходы на АТ ${s.at}`)
+    row.setAttribute('aria-label',`${origins[s.id]}. Просмотры ${s.page_view}, открытия отрывков ${s.sample_open}, переходы на АТ ${s.at}, нажатия EPUB ${s.download_epub}, FB2.ZIP ${s.download_fb2zip}`)
     row.onclick = ()=>setSource(s.id === source ? 'all' : s.id)
     root.append(row)
   }
@@ -105,8 +110,19 @@ function books() {
       line.append(item)
     }
     if (soon) line.classList.add('soon')
+    if (!soon && !novel) {
+      const files = el('div',undefined,'book-files')
+      for (const [id,label] of Object.entries(formats)) {
+        const item = el('span',label)
+        item.dataset.metric = id
+        item.append(el('b',num(b[id])))
+        files.append(item)
+      }
+      line.append(files)
+    }
     $('books').append(line)
   }
+  $('books').append(el('p','Для EPUB и FB2.ZIP считаем нажатия на сайте. Одно нажатие не гарантирует, что файл сохранился.'))
 }
 
 function svg(tag, attrs, text) {
